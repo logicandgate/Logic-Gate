@@ -9,6 +9,7 @@
 - TIN Certificate: issued by the National Board of Revenue (NBR), Bangladesh
 - Contact: support@logicandgate.com
 - Google Play developer: Logic & Gate
+- Game engines: Unity (C#) for Dreadhush, Duskthorn, Lalitar Cha and Floodbound; Godot (GDScript) for The Last Platform
 
 ## Company and legal documents
 
@@ -19,8 +20,12 @@
 - [Dreadhush Data Deletion](https://logicandgate.com/dreadhush-delete-data.html): how to delete Dreadhush data
 - [Duskthorn Privacy Policy](https://logicandgate.com/duskthorn-privacy.html): privacy policy for the Duskthorn: The Asylum Android game
 - [Duskthorn Data Deletion](https://logicandgate.com/duskthorn-delete-data.html): how to delete Duskthorn data
+- [Lalitar Cha Privacy Policy](https://logicandgate.com/lalitar-cha-privacy.html): privacy policy for the Lalitar Cha: Last Order Android game
+- [Lalitar Cha Terms and Conditions](https://logicandgate.com/lalitar-cha-terms.html): terms for the Lalitar Cha: Last Order Android game
+- [Lalitar Cha Data Deletion](https://logicandgate.com/lalitar-cha-data-deletion.html): how to delete Lalitar Cha: Last Order data
 - [Floodbound Privacy Policy](https://logicandgate.com/floodbound-privacy.html): privacy policy for the Floodbound Android game
 - [Floodbound Account Deletion](https://logicandgate.com/floodbound-delete-account.html): how to delete a Floodbound account and its data
+- [Floodbound Terms and Conditions](https://logicandgate.com/floodbound-terms.html): terms for the Floodbound Android game
 - [The Last Platform Privacy Policy](https://logicandgate.com/lastplatform-privacy.html): privacy policy for The Last Platform Android game; no account, free play uses Google AdMob and needs internet, and the one-time Remove Ads purchase allows offline play
 - [The Last Platform Terms and Conditions](https://logicandgate.com/lastplatform-terms.html): licence, ads, internet, the one-time Remove Ads purchase, Google Play payments, refunds and saved progress
 - [The Last Platform Data Deletion](https://logicandgate.com/lastplatform-delete-data.html): how to delete the local save, settings and ad choice; what remains with Google Play and AdMob
