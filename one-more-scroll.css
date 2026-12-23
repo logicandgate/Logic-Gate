@@ -1095,3 +1095,25 @@
   .lp-page .container { max-width: 980px; }
   .lp-page .header-inner { max-width: 980px; }
 }
+
+/* ── phone: tidy button rows (hero: full, two halves, full; contact: stacked) ── */
+@media (max-width: 600px) {
+  .lp-page .hero-cta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .lp-page .hero-cta .btn {
+    justify-content: center;
+    min-width: 0;
+    padding-left: 8px;
+    padding-right: 8px;
+    text-align: center;
+  }
+  .lp-page .hero-cta .btn:first-child,
+  .lp-page .hero-cta .btn:last-child,
+  .lp-contact .hero-cta .btn { grid-column: 1 / -1; }
+}
