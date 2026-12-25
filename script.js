@@ -117,12 +117,10 @@
     var leaving = false;
     var ORIGIN  = window.location.origin;
 
-    // Circle-fill loader + site name, shown centred while leaving a page.
+    // The studio's sign, shown centred while leaving a page: it switches on once per click.
     var fx = document.createElement("div");
     fx.className = "pt-fx";
     fx.setAttribute("aria-hidden", "true");
-    fx.innerHTML = '<div class="pt-circle"></div>' +
-                   '<div class="pt-name">Logic <span class="amp">&amp;</span> Gate</div>';
     document.body.appendChild(fx);
 
     function targetUrl(a) {
@@ -154,7 +152,8 @@
       try { fetch(url.href, { credentials: "same-origin" }).catch(function () {}); } catch (_) {}
 
       document.body.classList.add("tz-leaving");   // blur + slide the overlay over
-      fx.classList.add("pt-on");                    // circle fills bottom->top + name
+      fx.innerHTML = lgSign("p");
+      fx.classList.add("pt-on");                    // the sign lights up
       document.documentElement.style.overflow = "hidden";
 
       var wait = reducedMotion ? 180 : 520;               // ~= tz-cover duration
@@ -183,130 +182,78 @@
 })();
 
 /* ================================================================= *
- * LOGIC & GATE — first-visit cinematic intro (homepage only).        *
- * Plays on the first homepage visit of each browser session (sessionStorage *
- * clears on tab/browser close, so it replays on the next fresh visit).      *
- * Skip / Enter both dismiss it and reveal the homepage underneath.   *
- * Separate from the page-transition system (does not compete).       *
+ * The splash of the homepage: the sign of 2027 switches itself on as  *
+ * in the games (two inputs, the AND gate, the output, L and G, the    *
+ * name) and then glides into the homepage's own logo.                 *
+ * The small script in index.html's <head> decides whether it plays    *
+ * (once per browser session, never for a link to a part of the page)  *
+ * and keeps the page dark until this file is here (html.lg-wait).     *
  * ================================================================= */
-(function lgIntro() {
+(function splash() {
   "use strict";
+  var html = document.documentElement;
+  if (!html.classList.contains("lg-wait")) return;
+  try { sessionStorage.setItem("lg_splash_2027", "1"); } catch (e) {}
 
-  var KEY = "lg_intro_seen_v1";
-
-  /* Homepage only. */
-  var page = location.pathname.split("/").pop();
-  if (page !== "" && page !== "index.html") return;
-
-  /* Play once per browser session. sessionStorage clears when the tab/browser
-     closes -> replays on the next fresh visit, but not on same-session nav. */
-  try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
-
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* Feather-style SVG icons for the journey stages (match the site). */
-  var ICO = {
-    mine:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M11 3 8 9l4 12 4-12-3-6"/></svg>',
-    earn:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.4a2.5 2.5 0 0 0-2.5-1.4c-1.4 0-2.5.9-2.5 2s1.1 1.7 2.5 2 2.5.9 2.5 2-1.1 2-2.5 2A2.6 2.6 0 0 1 9.5 14.6M12 6.4v11.2"/></svg>',
-    upgrade: '<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 11 14 10 22 21 9 13 9 13 2"/></svg>',
-    grow:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 14 15 9 10 1 18"/><polyline points="17 6 23 6 23 12"/></svg>'
-  };
-
-  var html =
-    '<button class="lg-intro-skip" type="button" aria-label="Skip intro">Skip Intro &times;</button>' +
-    '<div class="lg-intro-particles" aria-hidden="true"></div>' +
-    '<div class="lg-intro-stage">' +
-      '<div class="lg-intro-scene lg-s1"><div class="lg-intro-crystal"></div></div>' +
-      '<div class="lg-intro-scene lg-s2"><span class="lg-intro-ring"></span><span class="lg-intro-ring lg-ring2"></span><div class="lg-intro-crystal lg-bright"></div></div>' +
-      '<div class="lg-intro-scene lg-s3"><h1 class="lg-intro-logo">Logic <span class="amp">&amp;</span> Gate</h1><p class="lg-intro-tag">Your Logic. Our Design. Perfect Solution.</p></div>' +
-      '<div class="lg-intro-scene lg-s4"><div class="lg-intro-journey">' +
-        '<div class="lg-intro-node"><span class="lg-node-ico">' + ICO.mine + '</span><b>Mine</b></div>' +
-        '<span class="lg-intro-line"></span>' +
-        '<div class="lg-intro-node"><span class="lg-node-ico">' + ICO.earn + '</span><b>Earn</b></div>' +
-        '<span class="lg-intro-line"></span>' +
-        '<div class="lg-intro-node"><span class="lg-node-ico">' + ICO.upgrade + '</span><b>Upgrade</b></div>' +
-        '<span class="lg-intro-line"></span>' +
-        '<div class="lg-intro-node"><span class="lg-node-ico">' + ICO.grow + '</span><b>Grow</b></div>' +
-      '</div></div>' +
-      '<div class="lg-intro-scene lg-s5"><div class="lg-intro-net"></div><h2 class="lg-intro-h">You’re not alone.</h2><p class="lg-intro-sub">Join a growing community.</p></div>' +
-      '<div class="lg-intro-scene lg-s6"><div class="lg-intro-crystal lg-small"></div><h2 class="lg-intro-welcome">Welcome to Logic &amp; Gate</h2><p class="lg-intro-sub">Your journey starts here.</p><button class="lg-intro-enter" type="button">Enter Logic &amp; Gate</button></div>' +
-    '</div>';
-
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var root = document.createElement("div");
-  root.className = "lg-intro";
-  root.setAttribute("role", "dialog");
-  root.setAttribute("aria-label", "Welcome to Logic and Gate");
-  root.innerHTML = html;
+  root.className = "lg-splash";
+  root.setAttribute("aria-hidden", "true");          // a picture only: the page under it can be read all the time
+  root.innerHTML = lgSign("s", true);
   document.body.appendChild(root);
-  document.documentElement.style.overflow = "hidden";
+  html.classList.add("lg-in", "lg-fly", "lg-hold");
 
-  /* floating particles (fewer on mobile via CSS) */
-  var pWrap = root.querySelector(".lg-intro-particles");
-  var pCount = reduce ? 0 : 16;
-  for (var i = 0; i < pCount; i++) {
-    var p = document.createElement("span");
-    p.className = "lg-intro-p";
-    p.style.left = (6 + Math.random() * 88) + "%";
-    p.style.top  = (10 + Math.random() * 80) + "%";
-    p.style.animationDelay = (Math.random() * 5).toFixed(2) + "s";
-    p.style.animationDuration = (5 + Math.random() * 3).toFixed(2) + "s";
-    pWrap.appendChild(p);
-  }
+  var WAYS = ["pointerdown", "keydown", "wheel", "touchmove"];
+  var timer = setTimeout(leave, calm ? 1100 : 2500);
+  WAYS.forEach(function (w) { window.addEventListener(w, leave, { passive: true }); });
 
-  /* community network nodes */
-  var net = root.querySelector(".lg-intro-net");
-  if (net) {
-    var pos = [[50,50],[15,24],[85,22],[20,82],[80,78],[50,8],[8,56],[92,58]];
-    for (var n = 0; n < pos.length; n++) {
-      var dot = document.createElement("i");
-      dot.style.left = pos[n][0] + "%";
-      dot.style.top  = pos[n][1] + "%";
-      dot.style.animationDelay = (n * 0.18).toFixed(2) + "s";
-      net.appendChild(dot);
+  function leave() {
+    clearTimeout(timer);
+    WAYS.forEach(function (w) { window.removeEventListener(w, leave); });
+    html.classList.remove("lg-wait");
+    root.classList.add("lg-off");
+    setTimeout(function () { html.classList.remove("lg-hold"); }, calm ? 0 : 400);      // the texts rise when the sign has passed them
+    var sign = root.firstChild, logo = document.querySelector(".studio-hero-logo--xl");
+    var a = sign.getBoundingClientRect(), b = logo && logo.getBoundingClientRect();
+    if (calm || !b || !sign.animate || b.top < 0 || b.bottom > window.innerHeight) {
+      root.classList.add("lg-fade");
+      html.classList.remove("lg-fly");
+      setTimeout(land, 400);
+      return;
     }
+    // The mark inside the sign (viewBox 130 140 1276 705) and inside site-logo.png (512 x 512, the mark fills 8..504 by 79..432).
+    var k = (b.width * 496 / 512) / (a.width * 719 / 1276);
+    var x = b.left + b.width * 0.5 - (a.left + a.width * 0.48785);
+    var y = b.top + b.height * 0.49902 - (a.top + a.height * 0.38546);
+    sign.animate([{ transform: "none" }, { transform: "translate(" + x + "px," + y + "px) scale(" + k + ")" }],
+                 { duration: 720, easing: "cubic-bezier(.65,0,.2,1)", fill: "forwards" });
+    setTimeout(land, 720);
   }
-
-  var scenes = root.querySelectorAll(".lg-intro-scene");
-  var timers = [];
-  var done = false;
-
-  function activate(idx) {
-    for (var k = 0; k < scenes.length; k++) {
-      scenes[k].classList.toggle("is-active", k === idx);
-    }
-  }
-  function finish() {
-    if (done) return;
-    done = true;
-    for (var t = 0; t < timers.length; t++) clearTimeout(timers[t]);
-    try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
-    root.classList.add("lg-hide");
-    document.documentElement.style.overflow = "";
-    setTimeout(function () { if (root.parentNode) root.parentNode.removeChild(root); }, 700);
-  }
-
-  root.querySelector(".lg-intro-skip").addEventListener("click", finish);
-  var enterBtn = root.querySelector(".lg-intro-enter");
-  if (enterBtn) enterBtn.addEventListener("click", finish);
-  document.addEventListener("keydown", function (e) {
-    if (!done && e.key === "Escape") finish();
-  });
-  var skipBtn = root.querySelector(".lg-intro-skip");
-  if (skipBtn) { try { skipBtn.focus(); } catch (e) {} }
-
-  if (reduce) {
-    activate(scenes.length - 1);   /* jump straight to Welcome, simple fade */
-    return;
-  }
-
-  /* scene hold times: s1..s5 (Scene 6 waits for the user) */
-  var durations = [1000, 1000, 1200, 1200, 1000];
-  activate(0);
-  var at = 0;
-  for (var s = 1; s < scenes.length; s++) {
-    at += durations[s - 1];
-    (function (idx, when) {
-      timers.push(setTimeout(function () { activate(idx); }, when));
-    })(s, at);
+  function land() {
+    html.classList.remove("lg-fly");                  // the real logo comes up under the sign ...
+    setTimeout(function () { root.remove(); }, 260);  // ... before the sign goes
   }
 })();
+
+/* The studio's sign, drawn from the corners of the logo (One More Scroll, tools/make_brand.py). id: keeps the colours of two signs apart. sky: with horizon and stars. */
+function lgSign(id, sky) {
+  var LG = '<path d="M650 156 547.5 238 393 667.5H673L737 604.5H481Z"/><path d="M784 274H1112L1048 337.5H784L682 378Z"/><path d="M975 462H1100L1009.5 667.5H720L784 604.5H971L1007 517.5H940Z"/>';
+  var GATE = '<path fill-rule="evenodd" d="M676 392H743A92 78.5 0 0 1 743 549H676ZM690 406V535H743A78 64.5 0 0 0 743 406Z"/><path d="M629 428h48v13.5h-48zM629 500.5h48V514h-48zM829 462h107v14H829z"/>';
+  var LINE = "M28 698 C521 335,1015 532,1508 294";
+  function dot(n, x, y, c) {
+    return '<g class="lg-' + n + '" fill="' + c + '"><circle cx="' + x + '" cy="' + y + '" r="92" fill="url(#lg-' + n + id + ')"/><circle cx="' + x + '" cy="' + y + '" r="25"/></g>';
+  }
+  function glow(n, c) {
+    return '<radialGradient id="lg-' + n + id + '"><stop offset=".2" stop-color="' + c + '" stop-opacity=".5"/><stop offset=".55" stop-color="' + c + '" stop-opacity=".13"/><stop offset="1" stop-color="' + c + '" stop-opacity="0"/></radialGradient>';
+  }
+  return '<svg class="lg-sign" viewBox="130 140 1276 705" width="220" height="122" focusable="false"><defs>' + glow("a", "#0df1fe") + glow("b", "#7f3cf5") + glow("c", "#7f3cf5") +
+    (sky ? '<linearGradient id="lg-sky" gradientUnits="userSpaceOnUse" x1="28" y1="0" x2="1508" y2="0"><stop offset="0" stop-color="#338cea" stop-opacity="0"/><stop offset=".25" stop-color="#338cea"/><stop offset=".4" stop-color="#4673e6" stop-opacity=".1"/><stop offset=".57" stop-color="#5a5fe3" stop-opacity=".1"/><stop offset=".72" stop-color="#6b4de0"/><stop offset="1" stop-color="#6b4de0" stop-opacity="0"/></linearGradient>' + glow("tip", "#5aa8ff") : '') + '</defs>' +
+    (sky ? '<g class="lg-out"><g class="lg-stars" fill="#cfe0ff"><circle cx="476" cy="289" r="2.4"/><circle cx="1194" cy="251" r="2.4"/><circle cx="374" cy="443" r="2"/><circle cx="1133" cy="522" r="2"/><circle cx="355" cy="640" r="1.7"/><circle cx="902" cy="200" r="1.7"/></g>' +
+      '<g class="lg-line" fill="none" stroke="url(#lg-sky)"><path pathLength="1" stroke-width="26" opacity=".05" d="' + LINE + '"/><path pathLength="1" stroke-width="10" opacity=".12" d="' + LINE + '"/><path pathLength="1" stroke-width="3" d="' + LINE + '"/></g>' +
+      '<ellipse class="lg-tip" rx="70" ry="16" fill="url(#lg-tip' + id + ')"/></g>' : '') +
+    '<g fill="#dbe6ff" opacity=".17">' + LG + GATE + '<circle cx="604" cy="434" r="25"/><circle cx="604" cy="507" r="25"/><circle cx="960.5" cy="468.5" r="25"/></g>' +
+    '<g class="lg-gate" fill="#fff">' + GATE + '</g><g class="lg-lg" fill="#fff">' + LG + '</g>' +
+    '<g class="lg-run" fill="none" stroke-width="13.5"><path pathLength="1" stroke="#8ff6ff" d="M629 434.7H677"/><path pathLength="1" stroke="#8ff6ff" d="M629 507.2H677"/><path pathLength="1" stroke="#c4a4ff" d="M829 469H936"/></g>' +
+    dot("a", 604, 434, "#0df1fe") + dot("b", 604, 507, "#7f3cf5") + dot("c", 960.5, 468.5, "#7f3cf5") +
+    '<g class="lg-out"><image class="lg-name" href="site-name.webp" x="130" y="725" width="1276" height="120"/></g></svg>';
+}
