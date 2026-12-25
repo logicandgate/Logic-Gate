@@ -288,8 +288,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   gap: 10px;
 }
 
+@media (min-width: 1000px) { .header-inner { max-width: 1120px; } }      /* the menu had squeezed the name beside the logo to nothing */
+
 /* logo link */
 .logo {
+  flex: none;
   display: inline-flex;
   align-items: center;
   gap: 9px;
@@ -1459,7 +1462,7 @@ body.tz-leaving::before {
   background:radial-gradient(circle,#bfe9ff,rgba(0,200,255,.5) 40%,transparent 70%);
   opacity:0; animation:lg-float 6s ease-in-out infinite; }
 
-/* Logic & Gate logo "crystal" (site-logo.png — the site's own badge). */
+/* Logic & Gate sign (site-logo.png — the logo of 2027). */
 .lg-intro-crystal{ width:124px; height:124px; position:relative;
   background:url("site-logo.png") center / contain no-repeat;
   filter:drop-shadow(0 0 16px rgba(0,200,255,.55)) drop-shadow(0 0 34px rgba(139,92,246,.5));
@@ -1549,22 +1552,20 @@ body.tz-leaving::before {
 
 /* ── studio (2026-09) ── */
 .studio-logo {
-  width: 34px;
-  height: 34px;
+  width: 42px;
+  height: 42px;
   flex: none;
-  border-radius: 50%;
-  filter: drop-shadow(0 0 6px rgba(80, 160, 255, .45));
+  filter: drop-shadow(0 0 7px rgba(110, 90, 255, .55));
 }
-.studio-logo--foot { width: 40px; height: 40px; }
+.studio-logo--foot { width: 50px; height: 50px; }
 .studio-hero-logo {
   display: block;
   width: 120px;
   height: 120px;
   margin: 0 auto;
-  border-radius: 50%;
-  filter: drop-shadow(0 0 22px rgba(80, 160, 255, .45));
+  filter: drop-shadow(0 0 18px rgba(110, 90, 255, .50));
 }
-.studio-hero-logo--xl { width: 180px; height: 180px; position: relative; z-index: 1; }
+.studio-hero-logo--xl { width: 220px; height: 220px; position: relative; z-index: 1; }
 
 .game-grid {
   display: grid;
