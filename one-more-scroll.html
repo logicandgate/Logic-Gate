@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=DM+Sans:wght@400;500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=DM+Sans:wght@400;500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="one-more-scroll.css?v=2">
+  <link rel="stylesheet" href="one-more-scroll.css?v=3">
 
   <script type="application/ld+json">
   {
@@ -38,6 +38,8 @@
     "applicationCategory": "GameApplication",
     "operatingSystem": "Android 11 to 16, 32-bit and 64-bit ARM",
     "playMode": "SinglePlayer",
+    "memoryRequirements": "4 GB RAM, 8 GB recommended",
+    "storageRequirements": "1 GB",
     "creativeWorkStatus": "In development",
     "description": "A first-person 3D anime-inspired life sim and social-media satire for Android. Play Freya Alvarez, 22, in the fictional city of Los Memeños: work, post, make friends, go dancing, and find out what the algorithm does with a life. Coming soon.",
     "publisher": { "@type": "Organization", "name": "Logic & Gate", "url": "https://logicandgate.com" },
@@ -390,41 +392,92 @@
     <div class="lp-rule"><span class="lp-rule-no">05</span> <span>On your phone</span></div>
   </div>
 
-  <section class="lp-section">
+  <section class="lp-section" id="phone">
     <div class="container">
 
       <div class="lp-section-head">
-        <h2>System requirements</h2>
-        <p>One More Scroll is coming to Android 11 to 16, on both 32-bit and 64-bit ARM phones. Memory, storage and tested devices are confirmed with the first test build.</p>
+        <h2>Is your phone on the list?</h2>
+        <p>Bass Case has a bouncer, and he checks phones, too. He is fair. He is not paid to be nice.</p>
+      </div>
+
+      <div class="oms-door">
+        <form class="oms-door-ask" aria-label="Ask the bouncer about your phone">
+          <fieldset>
+            <legend>How much memory (RAM) does it have?</legend>
+            <label><input type="radio" name="ram" value="3"><span>3 GB or less</span></label>
+            <label><input type="radio" name="ram" value="4"><span>4 GB</span></label>
+            <label><input type="radio" name="ram" value="6"><span>6 GB</span></label>
+            <label><input type="radio" name="ram" value="8" checked><span>8 GB or more</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>And which Android?</legend>
+            <label><input type="radio" name="android" value="10"><span>10 or older</span></label>
+            <label><input type="radio" name="android" value="11" checked><span>11 or newer</span></label>
+          </fieldset>
+          <p class="oms-door-hint">Android shows both under Settings, About phone.</p>
+        </form>
+        <div class="oms-door-says" role="status" aria-live="polite" data-door="in">
+          <strong class="oms-door-stamp">ON THE LIST</strong>
+          <p class="oms-door-line">&ldquo;Eight or more? Come in. Freya has already judged your wallpaper.&rdquo;</p>
+          <p class="oms-door-fact">Medium graphics to start with, High if your phone is strong.</p>
+        </div>
+      </div>
+
+      <div class="lp-specs oms-tiers">
+
+        <div class="lp-spec" data-door="in">
+          <h3>ON THE LIST</h3>
+          <p class="oms-tier-who">8 GB of memory, and a Helio G99 or something stronger</p>
+          <p>The whole city: full streets, a long view, and a neighbour who saw what you posted.</p>
+        </div>
+
+        <div class="lp-spec" data-door="wall">
+          <h3>STANDING ROOM</h3>
+          <p class="oms-tier-who">4 to 6 GB of memory</p>
+          <p>The game picks Low graphics by itself: fewer people, a shorter view, the same gossip. Built for these phones, not measured on one yet.</p>
+        </div>
+
+        <div class="lp-spec" data-door="out">
+          <h3>NOT TONIGHT</h3>
+          <p class="oms-tier-who">3 GB or less, or Android 10 and older</p>
+          <p>It might crash, you would be sad, and we would get one star for your phone&rsquo;s retirement party. Let it be a torch. It has earned it.</p>
+        </div>
+
       </div>
 
       <div class="lp-specs">
 
         <div class="lp-spec">
-          <h3>TARGET</h3>
+          <h3>WHAT IT NEEDS</h3>
           <dl>
-            <div><dt>ANDROID</dt><dd>11 &ndash; 16</dd></div>
-            <div><dt>ARCHITECTURE</dt><dd>32-bit (armeabi-v7a) and 64-bit (arm64-v8a) ARM</dd></div>
-            <div><dt>GRAPHICS</dt><dd>OpenGL ES 3.0 compatible</dd></div>
-            <div><dt>MEMORY</dt><dd>Announced with the first test build</dd></div>
-            <div><dt>FREE STORAGE</dt><dd>Announced with the first test build</dd></div>
+            <div><dt>ANDROID</dt><dd>11 to 16</dd></div>
+            <div><dt>MEMORY</dt><dd>4 GB; 8 GB to feel at home</dd></div>
+            <div><dt>FREE STORAGE</dt><dd>1 GB</dd></div>
+            <div><dt>PROCESSOR</dt><dd>ARM, 64-bit or 32-bit</dd></div>
+            <div><dt>GRAPHICS</dt><dd>OpenGL ES 3.0; Low, Medium and High in the settings</dd></div>
             <div><dt>INTERNET</dt><dd>Needed; offline with Remove Ads</dd></div>
+            <div><dt>LANGUAGES</dt><dd>English voices; menus and subtitles in 13 languages</dd></div>
           </dl>
         </div>
 
         <div class="lp-spec">
-          <h3>STILL TO COME</h3>
+          <h3>WHAT WE MEASURED</h3>
           <dl>
-            <div><dt>GRAPHICS SETTINGS</dt><dd>Low, Medium and High</dd></div>
-            <div><dt>TESTED DEVICES</dt><dd>Listed with the first test build</dd></div>
-            <div><dt>SAVES</dt><dd>On the phone now; cloud saves with Google sign-in planned</dd></div>
-            <div><dt>LANGUAGES</dt><dd>English now; 13 languages planned</dd></div>
+            <div><dt>PHONE</dt><dd>Infinix HOT 60 Pro, 8 GB, Android 16</dd></div>
+            <div><dt>PLAYED BY</dt><dd>A robot with one finger and no opinion</dd></div>
+            <div><dt>WHAT</dt><dd>The whole story, then 24 activities</dd></div>
+            <div><dt>FRAMES PER SECOND</dt><dd>45 on average, 27 in the biggest crowd</dd></div>
+            <div><dt>MEMORY USED</dt><dd>540 MB at most</dd></div>
+            <div><dt>WARMTH</dt><dd>37 &deg;C at most, in 74 minutes</dd></div>
+            <div><dt>CRASHES</dt><dd>None</dd></div>
           </dl>
         </div>
 
       </div>
 
-      <p class="lp-fineprint">Still in development: price and release date are not announced yet. Build facts: Godot 4 (GDScript) &middot; first-person &middot; single-player &middot; 30-minute in-game day &middot; voiced lines with subtitles.</p>
+      <p class="oms-next"><strong>Shopping for a phone?</strong> Look for 8 GB of memory and one of these: Helio G99, Dimensity 6100+, Snapdragon 695, or anything newer and stronger. We have only tested the Infinix ourselves; on paper the others are in the same league or above.</p>
+
+      <p class="lp-fineprint">Measured on 25 December 2026 with a test build on Medium graphics. Still in development: price and release date are not announced yet. Build facts: Godot 4 (GDScript) &middot; first-person &middot; single-player &middot; 30-minute in-game day &middot; voiced lines with subtitles.</p>
 
     </div>
   </section>
@@ -471,7 +524,7 @@
 
         <details>
           <summary>Will my phone run it?</summary>
-          <p>One More Scroll is coming to Android 11 to 16, on 32-bit and 64-bit ARM phones. Memory and storage needs, graphics settings and tested devices are announced with the first test build.</p>
+          <p>Android 11 to 16 and 4 GB of memory get you through the door, 8 GB gets you a sofa. Keep 1 GB of storage free. With 3 GB or less, please let your phone rest. <a href="#phone">Ask the bouncer</a>, he explains it less politely.</p>
         </details>
 
         <details>
@@ -586,5 +639,34 @@
   <div class="toast" role="status" aria-live="polite"></div>
   <button class="back-to-top" aria-label="Back to top">&uarr;</button>
   <script src="script.js"></script>
+  <script>
+  /* the bouncer of section 05: two answers in, one opinion out */
+  (() => {
+    const form = document.querySelector('.oms-door-ask'), says = document.querySelector('.oms-door-says');
+    if (!form || !says) return;
+    const LINES = {
+      old: ['out', 'NOT TONIGHT', 'Android 10? I was at its funeral. Lovely service.', 'Google Play will not offer the game to this phone. That is Google being kind.'],
+      3: ['out', 'NOT TONIGHT', 'That is not memory, that is a nice try. Take it home. Make it some tea.', 'The city needs more room than this. It might close in the middle of your best scene.'],
+      4: ['wall', 'STANDING ROOM', 'Four. Fine. You stand by the wall, and you do not touch the graphics slider.', 'Low graphics, chosen by the game. Close your other apps first; they will survive.'],
+      6: ['wall', 'STANDING ROOM', 'Six. Low graphics, high drama. Nobody will notice unless you post it.', 'Low graphics to start with. If it runs well, try Medium.'],
+      8: ['in', 'ON THE LIST', 'Eight or more? Come in. Freya has already judged your wallpaper.', 'Medium graphics to start with, High if your phone is strong.']
+    };
+    const answer = () => {
+      const v = (n) => form.querySelector('[name=' + n + ']:checked').value;
+      const [door, stamp, line, fact] = LINES[v('android') === '10' ? 'old' : v('ram')];
+      says.dataset.door = door;
+      says.querySelector('.oms-door-stamp').textContent = stamp;
+      says.querySelector('.oms-door-line').textContent = '\u201c' + line + '\u201d';
+      says.querySelector('.oms-door-fact').textContent = fact;
+      says.classList.remove('is-new'); void says.offsetWidth; says.classList.add('is-new');
+    };
+    const os = /Android (\d+)/.exec(navigator.userAgent), gb = navigator.deviceMemory;      // a first guess, made on the phone itself; nothing is sent anywhere
+    if (os && +os[1] <= 10) form.querySelector('[name=android][value="10"]').checked = true;
+    if (os && gb) form.querySelector('[name=ram][value="' + (gb >= 8 ? 8 : gb >= 6 ? 6 : gb >= 4 ? 4 : 3) + '"]').checked = true;
+    if (os) answer();
+    form.addEventListener('change', answer);
+    form.addEventListener('submit', (e) => e.preventDefault());
+  })();
+  </script>
 </body>
 </html>
